@@ -1,0 +1,52 @@
+name: Khabar Telegram to MyDot
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      page:
+        description: "کانال تلگرام (اختیاری - خالی بماند از config.json می‌خواند)"
+        required: false
+        default: ""
+      max_posts:
+        description: "حداکثر تعداد خبر در این اجرا (اختیاری)"
+        required: false
+        default: ""
+
+concurrency:
+  group: khabar-bot-run
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Khabar Bot
+        env:
+          MYDOT_USER: ${{ secrets.MYDOT_USER }}
+          MYDOT_PASS: ${{ secrets.MYDOT_PASS }}
+          OVERRIDE_PAGE: ${{ github.event.inputs.page }}
+          OVERRIDE_MAX_POSTS: ${{ github.event.inputs.max_posts }}
+        run: python bot.py
+
+      - name: Save Sent History
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add sent_history.json
+          git diff --staged --quiet || (git commit -m "update sent_history.json" && git push)

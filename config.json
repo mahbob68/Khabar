@@ -1,0 +1,13 @@
+{
+  "telegram_channels": [
+    "kh_mx"
+  ],
+  "max_posts_per_run": 10,
+  "min_post_delay": 10,
+  "max_post_delay": 20,
+  "remove_terms": [
+    "@kh_mx",
+    "t.me/kh_mx"
+  ],
+  "footer": "حمایت از دوستان:\n#کمدی #عروس"
+}
