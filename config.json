@@ -7,7 +7,9 @@
   "max_post_delay": 20,
   "remove_terms": [
     "@kh_mx",
-    "t.me/kh_mx"
+    "t.me/kh_mx",
+    "@khbar1fori",
+    "t.me/khbar1fori"
   ],
   "footer": "حمایت از دوستان:\n#کمدی #عروس"
 }
