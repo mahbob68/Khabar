@@ -1,8 +1,6 @@
 name: Khabar Telegram to MyDot
 
 on:
-  schedule:
-    - cron: "*/10 * * * *"
   workflow_dispatch:
     inputs:
       page:
